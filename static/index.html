@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karnataka Flood Risk</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#14333f;--bg:#e9eff1;--panel:#fff;--low:#2e7d5b;--medium:#b9770e;--high:#b3362c}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:14px 20px}
+h1{margin:0;font-size:1.4rem} h2{font-size:1.05rem;margin:18px 0 6px}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;padding:16px}
+section{background:var(--panel);padding:16px;border-radius:6px;min-width:0}
+#map{height:520px}
+select,input,button{font:inherit;padding:6px 10px}
+button{background:var(--ink);color:#fff;border:0;border-radius:4px;cursor:pointer}
+#level{font-size:2.6rem;font-weight:700;margin:12px 0 0}
+table{width:100%;border-collapse:collapse} td,th{text-align:left;padding:4px;border-bottom:1px solid #dde5e8}
+footer{padding:0 20px 20px;font-size:.9rem}
+@media(max-width:800px){main{grid-template-columns:1fr}#map{height:320px}}
+</style>
+</head>
+<body>
+<header><h1>Karnataka district flood risk</h1></header>
+<main>
+  <section><div id="map"></div><h2>Recent checks</h2><table id="history"></table></section>
+  <section>
+    <select id="district" aria-label="District"></select>
+    <input id="day" type="date" aria-label="Past date (leave empty for today)">
+    <button id="go">Check risk</button>
+    <div id="status" role="status">Pick a district. Leave the date empty for today.</div>
+    <div id="result" hidden>
+      <div id="level"></div>
+      <div id="summary"></div>
+      <p id="message"></p>
+      <h2>What moved the score</h2>
+      <canvas id="chart"></canvas>
+      <h2>What to do</h2>
+      <ul id="steps"></ul>
+      <p id="help"></p>
+    </div>
+  </section>
+</main>
+<footer>Educational project, not an official warning system. Follow IMD and district authorities. The score is not a probability.</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = {LOW:'#2e7d5b', MEDIUM:'#b9770e', HIGH:'#b3362c'};
+const map = L.map('map').setView([14.8, 76.2], 6);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'© OpenStreetMap contributors'}).addTo(map);
+const markers = {};
+let chart;
+
+fetch('/districts').then(r => r.json()).then(list => list.forEach(d => {
+  $('district').add(new Option(d.name, d.name));
+  markers[d.name] = L.circleMarker([d.lat, d.lon], {radius:8, color:'#14333f', fillOpacity:.7})
+    .addTo(map).bindTooltip(d.name)
+    .on('click', () => { $('district').value = d.name; check(); });
+}));
+
+async function check() {
+  const name = $('district').value, day = $('day').value;
+  $('status').textContent = 'Checking ' + name + '…';
+  $('result').hidden = true;
+  try {
+    const res = await fetch('/predict/' + encodeURIComponent(name) + (day ? '?day=' + day : ''));
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    $('status').textContent = d.tested ? '' : 'This district has no flood records, so its result is untested.';
+    $('result').hidden = false;
+    $('level').textContent = d.level + ' risk';
+    $('level').style.color = COLORS[d.level];
+    $('summary').textContent = `${d.district}, ${d.date}: score ${d.score}, ${d.rain_7d_mm} mm rain in 7 days`;
+    $('message').textContent = d.message;
+    $('steps').replaceChildren(...d.steps.map(s => Object.assign(document.createElement('li'), {textContent:s})));
+    $('help').textContent = Object.entries(d.helplines).map(([k, v]) => k + ': ' + v).join(', ');
+    markers[name].setStyle({fillColor: COLORS[d.level]});
+    chart?.destroy();
+    chart = new Chart($('chart'), {type:'bar',
+      data:{labels:d.factors.map(f => f.factor), datasets:[{data:d.factors.map(f => f.effect),
+        backgroundColor:d.factors.map(f => f.effect > 0 ? '#b3362c' : '#2e7d5b')}]},
+      options:{indexAxis:'y', plugins:{legend:{display:false}}}});
+    showHistory();
+  } catch {
+    $('status').textContent = 'Could not get a result. Check the date and your internet, then try again.';
+  }
+}
+
+async function showHistory() {
+  const rows = (await (await fetch('/history')).json()).reverse().slice(0, 8);
+  $('history').replaceChildren(...rows.map(h => {
+    const tr = document.createElement('tr');
+    [h.district, h.date, h.level, h.score].forEach(v => tr.insertCell().textContent = v);
+    return tr;
+  }));
+}
+$('go').onclick = check;
+</script>
+</body>
+</html>
