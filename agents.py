@@ -6,6 +6,8 @@ import pandas as pd
 import requests
 import torch
 import torch.nn as nn
+from pathlib import Path
+BASE = Path(__file__).parent
 
 # Approximate district headquarters (latitude, longitude)
 COORDS = {
@@ -53,7 +55,8 @@ class PredictionAgent:
               "Time of year": ["sin", "cos"],
               "District climate": ["annual"]}
 
-    def __init__(self, model_path="mlp.joblib", districts_path="districts.csv"):
+    def __init__(self, model_path=BASE / "models" / "mlp.joblib",
+                 districts_path=BASE / "data" / "districts.csv"):
         a = joblib.load(model_path)
         self.scaler, self.cols, self.clim = a["scaler"], a["features"], a["clim"]
         self.high, self.medium = a["high"], a["medium"]
