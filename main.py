@@ -1,12 +1,28 @@
+import sqlite3
+from contextlib import closing
 from datetime import date
+from pathlib import Path
 from typing import Optional
+
 import requests
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+
 from agents import Coordinator, COORDS
+
+BASE = Path(__file__).parent
+KEYS = ("district", "date", "score", "level")
+
+
+def db(sql, args=()):
+    with closing(sqlite3.connect(BASE / "history.db")) as con, con:
+        return con.execute(sql, args).fetchall()
+
+
+db("CREATE TABLE IF NOT EXISTS history (district TEXT, date TEXT, score REAL, level TEXT)")
 
 app = FastAPI(title="Karnataka Flood Resilience")
 coordinator = Coordinator()
-history = []
 
 
 @app.get("/districts")
@@ -22,16 +38,15 @@ def predict(district: str, day: Optional[date] = None):
         result = coordinator.run(district, day)
     except requests.RequestException:
         raise HTTPException(502, "Could not get rainfall data")
-    history.append({k: result[k] for k in ("district", "date", "score", "level")})
+    db("INSERT INTO history VALUES (?,?,?,?)", [result[k] for k in KEYS])
     return result
 
 
 @app.get("/history")
 def get_history():
-    return history[-50:]
+    rows = db("SELECT * FROM history ORDER BY rowid DESC LIMIT 50")
+    return [dict(zip(KEYS, r)) for r in reversed(rows)]
 
 
 # Keep this last so it does not hide the API routes above
-from pathlib import Path
-from fastapi.staticfiles import StaticFiles
-app.mount("/", StaticFiles(directory=Path(__file__).parent / "static", html=True))
+app.mount("/", StaticFiles(directory=BASE / "static", html=True))
