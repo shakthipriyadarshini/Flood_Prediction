@@ -57,3 +57,16 @@ The first four rows came from an earlier run with 5 features. They are shown to 
 ## Why not accuracy?
 
 Only about 0.6% of test days are floods, so always predicting "no flood" would be over 99% accurate. Recall, F1, ROC-AUC and PR-AUC are more honest here.
+
+## Experiment that did not help
+
+The error analysis showed false High alerts in wet coastal districts, so two district-relative features were tried: 7-day rain divided by the district's normal 7-day rain, and 7-day rain as a share of yearly rainfall.
+
+Each feature set was trained with 3 random seeds and compared on the validation years (2019 to 2020) only.
+
+| Features | Validation PR-AUC (mean of 3 seeds) | Validation ROC-AUC |
+|---|---|---|
+| Current 10 features | 0.134 | 0.892 |
+| Current + 2 relative features | 0.113 | 0.889 |
+
+The new features gave no gain, so the original model was kept and the test years were not used for this choice. Results also varied between seeds (0.12 to 0.15 for the current features), which shows how limited the flood records are.
