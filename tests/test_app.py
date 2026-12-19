@@ -79,3 +79,13 @@ def test_rainfall_service_down(monkeypatch):
 
     monkeypatch.setattr(main.coordinator.monitor, "run", fail)
     assert client.get("/predict/Kodagu").status_code == 502
+
+
+def test_predict_includes_rain_series():
+    data = client.get("/predict/Kodagu?day=2022-08-05").json()
+    assert len(data["rain_series"]) == 31
+
+
+def test_overview_covers_all_districts():
+    rows = client.get("/overview?day=2022-08-05").json()
+    assert len(rows) == 30 and all(r["level"] for r in rows)

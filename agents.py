@@ -140,4 +140,7 @@ class Coordinator:
         result.update(district=district, date=weather["dates"][-1].isoformat(),
                       tested=district not in NO_FLOOD_RECORDS,
                       disclaimer="Educational decision support, not an emergency warning system.")
+        result["rain_series"] = [{"date": d.isoformat(), "mm": r}
+                                 for d, r in zip(weather["dates"], weather["rain"])]
+        
         return result

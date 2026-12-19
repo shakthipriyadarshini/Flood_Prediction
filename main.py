@@ -3,7 +3,8 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 from typing import Optional
-
+from concurrent.futures import ThreadPoolExecutor
+from agents import Coordinator, COORDS, NO_FLOOD_RECORDS
 import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -24,10 +25,12 @@ db("CREATE TABLE IF NOT EXISTS history (district TEXT, date TEXT, score REAL, le
 app = FastAPI(title="Karnataka Flood Resilience")
 coordinator = Coordinator()
 
-
 @app.get("/districts")
 def districts():
-    return [{"name": n, "lat": a, "lon": b} for n, (a, b) in COORDS.items()]
+    return [{"name": n, "lat": a, "lon": b, "tested": n not in NO_FLOOD_RECORDS}
+            for n, (a, b) in COORDS.items()]
+
+
 
 
 @app.get("/predict/{district}")
@@ -46,6 +49,19 @@ def predict(district: str, day: Optional[date] = None):
 def get_history():
     rows = db("SELECT * FROM history ORDER BY rowid DESC LIMIT 50")
     return [dict(zip(KEYS, r)) for r in reversed(rows)]
+
+@app.get("/overview")
+def overview(day: Optional[date] = None):
+    def one(name):
+        try:
+            r = coordinator.run(name, day)
+            return {"district": name, "level": r["level"], "score": r["score"],
+                    "rain_7d_mm": r["rain_7d_mm"]}
+        except requests.RequestException:
+            return {"district": name, "level": None}
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        return list(pool.map(one, COORDS))
 
 
 # Keep this last so it does not hide the API routes above
