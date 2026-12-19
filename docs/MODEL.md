@@ -58,15 +58,33 @@ The first four rows came from an earlier run with 5 features. They are shown to 
 
 Only about 0.6% of test days are floods, so always predicting "no flood" would be over 99% accurate. Recall, F1, ROC-AUC and PR-AUC are more honest here.
 
-## Experiment that did not help
+## Training on the IMD grid (did not help)
 
-The error analysis showed false High alerts in wet coastal districts, so two district-relative features were tried: 7-day rain divided by the district's normal 7-day rain, and 7-day rain as a share of yearly rainfall.
+To use the larger IMD dataset, the same MLP was trained on rainfall from the grid cell nearest each district headquarters, with the same features, loss and split. Three seeds each; the decision was made on validation (2019 to 2020), and test scores are shown only for reporting.
 
-Each feature set was trained with 3 random seeds and compared on the validation years (2019 to 2020) only.
+| Version | Training years | Training rows | Mean validation PR-AUC | Test ROC-AUC | Test PR-AUC |
+|---|---|---|---|---|---|
+| **Current model (district file)** | 2009 to 2018 | 101,041 (861 flood days) | **0.134** | **0.854** | **0.055** |
+| Grid, first trial | 2009 to 2018 | 101,853 | 0.062 | 0.843 | 0.037 |
+| Grid, longer history | 1990 to 2018 | 295,266 | 0.071 | 0.822 | 0.033 |
 
-| Features | Validation PR-AUC (mean of 3 seeds) | Validation ROC-AUC |
-|---|---|---|
-| Current 10 features | 0.134 | 0.892 |
-| Current + 2 relative features | 0.113 | 0.889 |
+Test results for the longer-history version: High level precision 0.06, recall 0.11; Medium and above precision 0.02, recall 0.44.
 
-The new features gave no gain, so the original model was kept and the test years were not used for this choice. Results also varied between seeds (0.12 to 0.15 for the current features), which shows how limited the flood records are.
+**Possible reasons (not proven):**
+- One grid cell per district is a weaker stand-in for the whole district than the district rainfall file.
+- Older flood records may be less complete or less accurate, so more years added noise.
+
+The original model was kept. A better grid approach (averaging cells over each district's area using district boundaries) is future work.
+
+## Adding grid features to the current ones (did not help)
+
+Instead of replacing the district rainfall, three features from the 3 by 3 block of IMD cells around each district headquarters were added to the existing 10: the heaviest cell today, the heaviest cell's 7-day total and the block's average 7-day total. The idea came from the error analysis, where local heavy rain was often missed.
+
+Both feature sets were trained with the same 3 seeds and compared on validation years (2019 to 2020) only.
+
+| Features | Validation PR-AUC (3 seeds) | Mean | Validation ROC-AUC |
+|---|---|---|---|
+| Current 10 features | 0.152, 0.130, 0.121 | **0.134** | 0.892 |
+| 10 plus 3 grid features | 0.149, 0.104, 0.136 | 0.129 | 0.895 |
+
+The new features won on only 1 of 3 seeds and were not clearly better, so the original model was kept. This was the last model experiment.

@@ -46,6 +46,14 @@ ROC-AUC **0.854**, PR-AUC **0.055** (random guessing would give about 0.006).
 
 In simple words: the model ranks risky days well, and "Medium or above" catches about two thirds of flood days, but most alerts are false alarms because flood days are rare (about 0.6%).
 
+## Data
+
+About **1.67 GB** in total, kept in Google Drive and not in this repo:
+- District daily rainfall (266 MB) and the India Flood Inventory, used for the model.
+- IMD 0.25 degree gridded rainfall, 1970 to 2024 (about 1.4 GB), used to cross-check the district data (mean weekly correlation 0.90), for long-term rainfall analysis, and in two modelling experiments (training on the grid, and adding grid features) that did not beat the current model.
+
+Download the grid with `python scripts/download_imd.py`. Details are in [docs/DATA.md](docs/DATA.md).
+
 ## Run it
 
 Requires Python 3.12 or similar and an internet connection (rainfall, map and charts).
@@ -78,6 +86,7 @@ flood_project/
 ├── models/mlp.joblib  # Trained MLP, scaler, thresholds and climatology
 ├── data/districts.csv # District names and codes
 ├── notebooks/         # Data cleaning and training notebook
+├── scripts/           # Data download script
 ├── tests/             # pytest tests
 └── docs/              # Data, model and API documentation
 ```
