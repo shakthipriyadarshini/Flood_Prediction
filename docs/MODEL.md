@@ -87,4 +87,28 @@ Both feature sets were trained with the same 3 seeds and compared on validation 
 | Current 10 features | 0.152, 0.130, 0.121 | **0.134** | 0.892 |
 | 10 plus 3 grid features | 0.149, 0.104, 0.136 | 0.129 | 0.895 |
 
-The new features won on only 1 of 3 seeds and were not clearly better, so the original model was kept. This was the last model experiment.
+The new features won on only 1 of 3 seeds and were not clearly better, so the original model was kept.
+
+## Adding river discharge (validation gain, no clear test gain)
+
+The error analysis showed many floods with little local rain, so three river features were added to the existing 10: today's simulated river discharge (log), discharge relative to the district's normal (median from training years only) and the 3-day change in discharge. Data: Open-Meteo Flood API (simulated discharge), all 30 districts, 2008 to 2023.
+
+**Validation (2019 to 2020), 3 seeds:**
+
+| Features | PR-AUC per seed | Mean | Wins |
+|---|---|---|---|
+| Current 10 | 0.152, 0.130, 0.121 | 0.134 | n/a |
+| 10 plus 3 river features | 0.197, 0.194, 0.213 | **0.201** | 3 of 3 |
+
+The 13-feature MLP was then trained (best epochs 10, 16 and 10; 20, 26 and 20 epochs run) and scored **once** on the test years (2021 to Sep 2023):
+
+| Model | ROC-AUC | PR-AUC | High: precision / recall | Medium and above: precision / recall |
+|---|---|---|---|---|
+| Current model | **0.854** | 0.055 | 0.10 / 0.08 (13 floods caught, 122 false alarms) | 0.02 / 0.68 (110 caught, 4,354 false alarms) |
+| River model | 0.850 | **0.061** | 0.21 / 0.04 (7 caught, 26 false alarms) | 0.03 / 0.59 (95 caught, 3,161 false alarms) |
+
+**Reading the result:** the clear validation gain did not carry over to the test years. ROC-AUC is slightly lower and PR-AUC slightly higher, which is within noise for 162 test flood days. The river model gives about 27% fewer false alarms at Medium but also catches fewer floods.
+
+**Possible reasons (not proven):** the validation years hold only 86 flood days from a few events, including the large 2019 river floods that river flow suits well, while the test years contain different flood types. Discharge is also simulated flow at one point near each district headquarters, and the app would use the live version of the same product.
+
+**Decision:** the app keeps the simpler current model. The river version is kept on the `river-features` branch. Measured river-gauge data and reservoir release records are future work.

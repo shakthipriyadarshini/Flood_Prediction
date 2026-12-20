@@ -64,3 +64,16 @@ For each district, the grid cell nearest its headquarters was compared with the 
 ### Training on the grid (did not help)
 
 The MLP was retrained on rainfall taken from the grid. Recorded flood days per 5-year block were sparse for 1970 to 1989 (239, 27, 143, 138) and larger from 1990 (272, 858, 383, 816 for 1990 to 2009), so the longer trial used 1990 onwards. See `MODEL.md` for results. The original district-file model was kept. A later trial that added three grid-block features to the existing 10 also gave no gain (see `MODEL.md`).
+
+## River discharge (Open-Meteo Flood API)
+
+| Item | Detail |
+|---|---|
+| Source | Open-Meteo Flood API, simulated river discharge (GloFAS-based) |
+| Used here | 30 districts, 1 Dec 2008 to 30 Sep 2023, one value per day at the point nearest each district headquarters |
+| Download | `python scripts/download_river.py` (saves after each district and resumes) |
+| File | `data/river_discharge.csv`, not committed to the repo |
+
+The free API limits requests per hour and per day, and long date ranges count as several requests, so the first download stopped after 16 districts with a 429 error. The script waits and resumes, and the rest was finished later.
+
+It was tested as extra model features. See `MODEL.md` for results.

@@ -50,7 +50,8 @@ In simple words: the model ranks risky days well, and "Medium or above" catches 
 
 About **1.67 GB** in total, kept in Google Drive and not in this repo:
 - District daily rainfall (266 MB) and the India Flood Inventory, used for the model.
-- IMD 0.25 degree gridded rainfall, 1970 to 2024 (about 1.4 GB), used to cross-check the district data (mean weekly correlation 0.90), for long-term rainfall analysis, and in two modelling experiments (training on the grid, and adding grid features) that did not beat the current model.
+- IMD 0.25 degree gridded rainfall, 1970 to 2024 (about 1.4 GB), used to cross-check the district data (mean weekly correlation 0.90), for long-term rainfall analysis, and in modelling experiments (training on the grid, and adding grid features) that did not beat the current model.
+- Simulated river discharge for all 30 districts (Open-Meteo Flood API, 2008 to 2023), tested as extra model features. It improved validation scores but gave no clear gain on the test years, so the app keeps the current model. The work is on the `river-features` branch.
 
 Download the grid with `python scripts/download_imd.py`. Details are in [docs/DATA.md](docs/DATA.md).
 
