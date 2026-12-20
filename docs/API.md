@@ -6,6 +6,7 @@ The backend is FastAPI. Interactive docs are at `/docs` while the server runs.
 |---|---|
 | `GET /districts` | All districts with latitude and longitude |
 | `GET /predict/{district}` | Risk for a district. Optional `?day=YYYY-MM-DD` for a past date |
+| `GET /flood-history/{district}` | Recorded flood days per year for a district (from `data/flood_history.csv`) |
 | `GET /history` | The last 50 checks, saved in SQLite (`history.db`) |
 
 ## Example

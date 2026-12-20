@@ -12,6 +12,7 @@ District-wise flood risk (Low, Medium or High) for Karnataka, predicted by an ML
 2. The app fetches the last 31 days of rainfall for that district.
 3. An MLP turns the rainfall pattern into a flood **risk score** (0 to 1), which is grouped into Low, Medium or High.
 4. The dashboard shows the level, what pushed the score up or down, safety steps and helplines.
+5. A chart shows the recorded flood days per year for the district (2009 to September 2023).
 
 ## How it works
 
@@ -86,6 +87,7 @@ flood_project/
 ├── static/index.html  # Dashboard (Leaflet map and Chart.js)
 ├── models/mlp.joblib  # Trained MLP, scaler, thresholds and climatology
 ├── data/districts.csv # District names and codes
+├── data/flood_history.csv # Recorded flood days per district and year
 ├── notebooks/         # Data cleaning and training notebook
 ├── scripts/           # Data download script
 ├── tests/             # pytest tests
@@ -105,8 +107,5 @@ flood_project/
 
 Better dated flood records from district reports, river discharge data, a probability calibration step and a district history view.
 
-## Credits
-
-The multi-agent layout was inspired by [riya-1408/AI-Flood-Resilience-Network](https://github.com/riya-1408/AI-Flood-Resilience-Network). The data, features, model and code here are separate and written for this project.
 
 Author: Shakthi Priyadarshini R

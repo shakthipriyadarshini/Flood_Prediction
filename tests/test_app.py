@@ -89,3 +89,12 @@ def test_predict_includes_rain_series():
 def test_overview_covers_all_districts():
     rows = client.get("/overview?day=2022-08-05").json()
     assert len(rows) == 30 and all(r["level"] for r in rows)
+
+def test_flood_history_endpoint():
+    data = client.get("/flood-history/Kodagu").json()
+    assert data["district"] == "Kodagu"
+    assert len(data["years"]) == len(data["flood_days"]) == 15
+
+
+def test_flood_history_unknown_district():
+    assert client.get("/flood-history/Atlantis").status_code == 404    

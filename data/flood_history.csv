@@ -1,0 +1,451 @@
+district_name,year,flood_days
+Bagalkote,2009,9
+Bagalkote,2010,0
+Bagalkote,2011,2
+Bagalkote,2012,0
+Bagalkote,2013,0
+Bagalkote,2014,0
+Bagalkote,2015,4
+Bagalkote,2016,6
+Bagalkote,2017,10
+Bagalkote,2018,0
+Bagalkote,2019,2
+Bagalkote,2020,0
+Bagalkote,2021,0
+Bagalkote,2022,0
+Bagalkote,2023,1
+Ballari,2009,9
+Ballari,2010,2
+Ballari,2011,0
+Ballari,2012,0
+Ballari,2013,1
+Ballari,2014,7
+Ballari,2015,33
+Ballari,2016,0
+Ballari,2017,5
+Ballari,2018,0
+Ballari,2019,6
+Ballari,2020,0
+Ballari,2021,0
+Ballari,2022,0
+Ballari,2023,1
+Belagavi,2009,9
+Belagavi,2010,6
+Belagavi,2011,1
+Belagavi,2012,0
+Belagavi,2013,5
+Belagavi,2014,3
+Belagavi,2015,4
+Belagavi,2016,12
+Belagavi,2017,2
+Belagavi,2018,2
+Belagavi,2019,11
+Belagavi,2020,0
+Belagavi,2021,7
+Belagavi,2022,5
+Belagavi,2023,1
+Bengaluru Rural,2009,2
+Bengaluru Rural,2010,3
+Bengaluru Rural,2011,0
+Bengaluru Rural,2012,1
+Bengaluru Rural,2013,0
+Bengaluru Rural,2014,7
+Bengaluru Rural,2015,10
+Bengaluru Rural,2016,0
+Bengaluru Rural,2017,0
+Bengaluru Rural,2018,4
+Bengaluru Rural,2019,0
+Bengaluru Rural,2020,0
+Bengaluru Rural,2021,0
+Bengaluru Rural,2022,0
+Bengaluru Rural,2023,2
+Bengaluru Urban,2009,9
+Bengaluru Urban,2010,0
+Bengaluru Urban,2011,1
+Bengaluru Urban,2012,0
+Bengaluru Urban,2013,1
+Bengaluru Urban,2014,7
+Bengaluru Urban,2015,2
+Bengaluru Urban,2016,1
+Bengaluru Urban,2017,20
+Bengaluru Urban,2018,2
+Bengaluru Urban,2019,0
+Bengaluru Urban,2020,0
+Bengaluru Urban,2021,0
+Bengaluru Urban,2022,9
+Bengaluru Urban,2023,1
+Bidar,2009,0
+Bidar,2010,0
+Bidar,2011,0
+Bidar,2012,0
+Bidar,2013,0
+Bidar,2014,0
+Bidar,2015,0
+Bidar,2016,0
+Bidar,2017,0
+Bidar,2018,0
+Bidar,2019,0
+Bidar,2020,0
+Bidar,2021,0
+Bidar,2022,0
+Bidar,2023,0
+Chamarajanagara,2009,0
+Chamarajanagara,2010,0
+Chamarajanagara,2011,0
+Chamarajanagara,2012,0
+Chamarajanagara,2013,0
+Chamarajanagara,2014,11
+Chamarajanagara,2015,0
+Chamarajanagara,2016,0
+Chamarajanagara,2017,1
+Chamarajanagara,2018,0
+Chamarajanagara,2019,1
+Chamarajanagara,2020,0
+Chamarajanagara,2021,0
+Chamarajanagara,2022,1
+Chamarajanagara,2023,1
+Chikkaballapura,2009,2
+Chikkaballapura,2010,0
+Chikkaballapura,2011,0
+Chikkaballapura,2012,0
+Chikkaballapura,2013,0
+Chikkaballapura,2014,5
+Chikkaballapura,2015,0
+Chikkaballapura,2016,0
+Chikkaballapura,2017,2
+Chikkaballapura,2018,0
+Chikkaballapura,2019,5
+Chikkaballapura,2020,0
+Chikkaballapura,2021,9
+Chikkaballapura,2022,5
+Chikkaballapura,2023,1
+Chikkamagaluru,2009,0
+Chikkamagaluru,2010,0
+Chikkamagaluru,2011,0
+Chikkamagaluru,2012,0
+Chikkamagaluru,2013,0
+Chikkamagaluru,2014,8
+Chikkamagaluru,2015,6
+Chikkamagaluru,2016,2
+Chikkamagaluru,2017,0
+Chikkamagaluru,2018,7
+Chikkamagaluru,2019,0
+Chikkamagaluru,2020,0
+Chikkamagaluru,2021,0
+Chikkamagaluru,2022,0
+Chikkamagaluru,2023,1
+Chitradurga,2009,9
+Chitradurga,2010,1
+Chitradurga,2011,0
+Chitradurga,2012,0
+Chitradurga,2013,0
+Chitradurga,2014,1
+Chitradurga,2015,13
+Chitradurga,2016,0
+Chitradurga,2017,2
+Chitradurga,2018,1
+Chitradurga,2019,0
+Chitradurga,2020,0
+Chitradurga,2021,6
+Chitradurga,2022,0
+Chitradurga,2023,1
+Dakshina Kannada,2009,7
+Dakshina Kannada,2010,5
+Dakshina Kannada,2011,2
+Dakshina Kannada,2012,2
+Dakshina Kannada,2013,13
+Dakshina Kannada,2014,8
+Dakshina Kannada,2015,26
+Dakshina Kannada,2016,6
+Dakshina Kannada,2017,10
+Dakshina Kannada,2018,4
+Dakshina Kannada,2019,4
+Dakshina Kannada,2020,0
+Dakshina Kannada,2021,2
+Dakshina Kannada,2022,7
+Dakshina Kannada,2023,3
+Davangere,2009,9
+Davangere,2010,5
+Davangere,2011,0
+Davangere,2012,0
+Davangere,2013,1
+Davangere,2014,0
+Davangere,2015,4
+Davangere,2016,0
+Davangere,2017,0
+Davangere,2018,0
+Davangere,2019,3
+Davangere,2020,0
+Davangere,2021,2
+Davangere,2022,4
+Davangere,2023,1
+Dharwad,2009,10
+Dharwad,2010,1
+Dharwad,2011,0
+Dharwad,2012,0
+Dharwad,2013,0
+Dharwad,2014,13
+Dharwad,2015,4
+Dharwad,2016,0
+Dharwad,2017,3
+Dharwad,2018,1
+Dharwad,2019,9
+Dharwad,2020,8
+Dharwad,2021,3
+Dharwad,2022,4
+Dharwad,2023,5
+Gadag,2009,9
+Gadag,2010,6
+Gadag,2011,0
+Gadag,2012,0
+Gadag,2013,0
+Gadag,2014,22
+Gadag,2015,9
+Gadag,2016,5
+Gadag,2017,11
+Gadag,2018,0
+Gadag,2019,0
+Gadag,2020,0
+Gadag,2021,0
+Gadag,2022,1
+Gadag,2023,1
+Hassan,2009,0
+Hassan,2010,0
+Hassan,2011,0
+Hassan,2012,0
+Hassan,2013,0
+Hassan,2014,0
+Hassan,2015,26
+Hassan,2016,3
+Hassan,2017,9
+Hassan,2018,0
+Hassan,2019,1
+Hassan,2020,0
+Hassan,2021,0
+Hassan,2022,4
+Hassan,2023,1
+Haveri,2009,9
+Haveri,2010,0
+Haveri,2011,2
+Haveri,2012,0
+Haveri,2013,0
+Haveri,2014,7
+Haveri,2015,0
+Haveri,2016,0
+Haveri,2017,7
+Haveri,2018,0
+Haveri,2019,3
+Haveri,2020,0
+Haveri,2021,3
+Haveri,2022,2
+Haveri,2023,1
+Kalaburagi,2009,13
+Kalaburagi,2010,1
+Kalaburagi,2011,0
+Kalaburagi,2012,0
+Kalaburagi,2013,0
+Kalaburagi,2014,10
+Kalaburagi,2015,4
+Kalaburagi,2016,9
+Kalaburagi,2017,5
+Kalaburagi,2018,0
+Kalaburagi,2019,1
+Kalaburagi,2020,0
+Kalaburagi,2021,0
+Kalaburagi,2022,3
+Kalaburagi,2023,1
+Kodagu,2009,0
+Kodagu,2010,1
+Kodagu,2011,2
+Kodagu,2012,2
+Kodagu,2013,5
+Kodagu,2014,0
+Kodagu,2015,12
+Kodagu,2016,4
+Kodagu,2017,6
+Kodagu,2018,7
+Kodagu,2019,5
+Kodagu,2020,0
+Kodagu,2021,3
+Kodagu,2022,6
+Kodagu,2023,1
+Kolar,2009,0
+Kolar,2010,0
+Kolar,2011,0
+Kolar,2012,0
+Kolar,2013,0
+Kolar,2014,6
+Kolar,2015,0
+Kolar,2016,0
+Kolar,2017,4
+Kolar,2018,0
+Kolar,2019,0
+Kolar,2020,0
+Kolar,2021,0
+Kolar,2022,0
+Kolar,2023,1
+Koppal,2009,9
+Koppal,2010,0
+Koppal,2011,0
+Koppal,2012,0
+Koppal,2013,0
+Koppal,2014,5
+Koppal,2015,0
+Koppal,2016,0
+Koppal,2017,0
+Koppal,2018,0
+Koppal,2019,4
+Koppal,2020,0
+Koppal,2021,0
+Koppal,2022,5
+Koppal,2023,1
+Mandya,2009,0
+Mandya,2010,0
+Mandya,2011,0
+Mandya,2012,0
+Mandya,2013,0
+Mandya,2014,0
+Mandya,2015,0
+Mandya,2016,0
+Mandya,2017,5
+Mandya,2018,0
+Mandya,2019,0
+Mandya,2020,0
+Mandya,2021,0
+Mandya,2022,5
+Mandya,2023,1
+Mysuru,2009,1
+Mysuru,2010,0
+Mysuru,2011,0
+Mysuru,2012,0
+Mysuru,2013,0
+Mysuru,2014,0
+Mysuru,2015,0
+Mysuru,2016,2
+Mysuru,2017,9
+Mysuru,2018,0
+Mysuru,2019,2
+Mysuru,2020,0
+Mysuru,2021,0
+Mysuru,2022,1
+Mysuru,2023,1
+Raichur,2009,15
+Raichur,2010,1
+Raichur,2011,0
+Raichur,2012,0
+Raichur,2013,0
+Raichur,2014,17
+Raichur,2015,14
+Raichur,2016,8
+Raichur,2017,9
+Raichur,2018,0
+Raichur,2019,7
+Raichur,2020,0
+Raichur,2021,0
+Raichur,2022,0
+Raichur,2023,1
+Ramanagara,2009,0
+Ramanagara,2010,0
+Ramanagara,2011,1
+Ramanagara,2012,0
+Ramanagara,2013,0
+Ramanagara,2014,0
+Ramanagara,2015,0
+Ramanagara,2016,0
+Ramanagara,2017,0
+Ramanagara,2018,0
+Ramanagara,2019,0
+Ramanagara,2020,0
+Ramanagara,2021,0
+Ramanagara,2022,0
+Ramanagara,2023,1
+Shivamogga,2009,13
+Shivamogga,2010,5
+Shivamogga,2011,2
+Shivamogga,2012,2
+Shivamogga,2013,1
+Shivamogga,2014,2
+Shivamogga,2015,8
+Shivamogga,2016,0
+Shivamogga,2017,0
+Shivamogga,2018,3
+Shivamogga,2019,4
+Shivamogga,2020,0
+Shivamogga,2021,3
+Shivamogga,2022,4
+Shivamogga,2023,1
+Tumakuru,2009,0
+Tumakuru,2010,0
+Tumakuru,2011,0
+Tumakuru,2012,0
+Tumakuru,2013,0
+Tumakuru,2014,10
+Tumakuru,2015,14
+Tumakuru,2016,0
+Tumakuru,2017,1
+Tumakuru,2018,0
+Tumakuru,2019,0
+Tumakuru,2020,0
+Tumakuru,2021,10
+Tumakuru,2022,1
+Tumakuru,2023,1
+Udupi,2009,13
+Udupi,2010,2
+Udupi,2011,0
+Udupi,2012,2
+Udupi,2013,1
+Udupi,2014,0
+Udupi,2015,11
+Udupi,2016,1
+Udupi,2017,0
+Udupi,2018,1
+Udupi,2019,6
+Udupi,2020,0
+Udupi,2021,0
+Udupi,2022,4
+Udupi,2023,3
+Uttara Kannada,2009,0
+Uttara Kannada,2010,0
+Uttara Kannada,2011,0
+Uttara Kannada,2012,0
+Uttara Kannada,2013,0
+Uttara Kannada,2014,0
+Uttara Kannada,2015,0
+Uttara Kannada,2016,0
+Uttara Kannada,2017,0
+Uttara Kannada,2018,0
+Uttara Kannada,2019,0
+Uttara Kannada,2020,0
+Uttara Kannada,2021,0
+Uttara Kannada,2022,0
+Uttara Kannada,2023,0
+Vijayapura,2009,5
+Vijayapura,2010,1
+Vijayapura,2011,2
+Vijayapura,2012,0
+Vijayapura,2013,0
+Vijayapura,2014,12
+Vijayapura,2015,0
+Vijayapura,2016,0
+Vijayapura,2017,4
+Vijayapura,2018,0
+Vijayapura,2019,0
+Vijayapura,2020,0
+Vijayapura,2021,0
+Vijayapura,2022,3
+Vijayapura,2023,2
+Yadgir,2009,9
+Yadgir,2010,0
+Yadgir,2011,0
+Yadgir,2012,0
+Yadgir,2013,0
+Yadgir,2014,0
+Yadgir,2015,0
+Yadgir,2016,5
+Yadgir,2017,12
+Yadgir,2018,0
+Yadgir,2019,4
+Yadgir,2020,0
+Yadgir,2021,1
+Yadgir,2022,1
+Yadgir,2023,1

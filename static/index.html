@@ -115,6 +115,13 @@ footer{padding:4px 24px 24px;font-size:.88rem;color:var(--muted);max-width:1300p
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:16px">
+    <h2>Historical flood record</h2>
+    <p class="empty" style="margin:0 0 8px">Days with a recorded flood per year for the selected district (India Flood Inventory, 2009 to Sep 2023). Events longer than 15 days are not counted, and the records are incomplete, so real floods may be missing.</p>
+    <div class="chartbox"><canvas id="histChart"></canvas></div>
+    <p class="empty" id="floodNote"></p>
+  </div>
+
   <div class="card">
     <h2>Recent checks</h2>
     <table id="history"><tr><td class="empty">Nothing yet.</td></tr></table>
@@ -150,14 +157,14 @@ legend.onAdd = () => {
 };
 legend.addTo(map);
 
-fetch('/districts').then(r => r.json()).then(list => list.forEach(d => {
+fetch('/districts').then(r => r.json()).then(list => { list.forEach(d => {
   $('district').add(new Option(d.name, d.name));
   markers[d.name] = L.circleMarker([d.lat, d.lon], {
       radius: 9, color: '#e4eef1', weight: 2, fillColor: NONE, fillOpacity: .85,
       dashArray: d.tested === false ? '3 3' : null})
     .addTo(map).bindTooltip(d.name)
     .on('click', () => { $('district').value = d.name; check(); });
-}));
+}); loadFloodHistory($('district').value); });
 
 const dayQuery = () => $('day').value ? '?day=' + $('day').value : '';
 function busy(on, text) {
@@ -176,6 +183,7 @@ async function check() {
     show(await res.json());
     busy(false, '');
     loadHistory();
+    loadFloodHistory(name);
   } catch {
     busy(false, 'Could not get a result. Check the date and your internet, then try again.');
   }
@@ -261,6 +269,23 @@ async function loadHistory() {
   }));
 }
 
+let floodChart;
+async function loadFloodHistory(name) {
+  try {
+    const res = await fetch('/flood-history/' + encodeURIComponent(name));
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    $('floodNote').textContent = d.years.length ? '' : 'No flood history file found. Add data/flood_history.csv.';
+    floodChart?.destroy();
+    floodChart = new Chart($('histChart'), {type: 'bar',
+      data: {labels: d.years, datasets: [{data: d.flood_days, backgroundColor: '#6fb3c9'}]},
+      options: {maintainAspectRatio: false, plugins: {legend: {display: false}},
+        scales: {y: {beginAtZero: true, title: {display: true, text: 'Flood days'}}}}});
+  } catch {
+    $('floodNote').textContent = 'Could not load the flood history.';
+  }
+}
+$('district').addEventListener('change', () => loadFloodHistory($('district').value));
 $('go').onclick = check;
 $('all').onclick = checkAll;
 loadHistory();
