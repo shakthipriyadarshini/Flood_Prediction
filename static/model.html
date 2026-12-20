@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model and Results | Karnataka Flood Risk</title>
+<style>
+:root{color-scheme:dark;--ink:#e4eef1;--muted:#8fa7b0;--bg:#0d1b21;--card:#14272f;--line:#26404a;
+--low:#3aa57a;--medium:#d9961a;--high:#d4483b;--accent:#6fb3c9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#0a1418;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:1.25rem}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:5px 14px;border-radius:999px;border:1px solid var(--line);font-size:.92rem}
+nav a.on{background:var(--accent);color:#0c1a20;border-color:var(--accent);font-weight:600}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #9bd0e2;outline-offset:2px}
+main{max-width:900px;margin:0 auto;padding:8px 20px 40px}
+section{margin-top:40px;scroll-margin-top:16px}
+.kicker{color:var(--accent);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+h2{font-size:1.35rem;margin:2px 0 6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 14px;background:var(--card);font-size:.92rem}
+.chip b{color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 18px}
+.seg button{font:inherit;background:transparent;color:var(--ink);border:0;padding:8px 18px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#0c1a20;font-weight:600}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.facts div{margin-bottom:14px}
+.facts .n{font-size:2rem;font-weight:700;line-height:1.1}
+.facts .t{color:var(--muted);font-size:.92rem}
+.dots{display:grid;grid-template-columns:repeat(18,1fr);gap:4px}
+.dots span{aspect-ratio:1;border-radius:3px;background:var(--high)}
+.dots span.c{background:var(--low)}
+.key{display:flex;gap:16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.callout{border-left:4px solid var(--medium);background:#3a2f12;padding:10px 14px;border-radius:4px;margin-top:18px;font-size:.95rem}
+.row{display:grid;grid-template-columns:90px 1fr 190px;gap:14px;align-items:center;margin:14px 0}
+.pill{display:inline-block;color:#0c1a20;font-weight:700;font-size:.82rem;padding:2px 12px;border-radius:999px;text-align:center}
+.track{position:relative;height:22px;background:#0f2128;border:1px solid var(--line);border-radius:5px}
+.fill{height:100%;border-radius:4px}
+.avg{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--ink)}
+.rowtxt{font-size:.9rem;color:var(--muted)}
+.rowtxt b{color:var(--ink)}
+.small{font-size:.86rem;color:var(--muted)}
+.levels3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lv{background:var(--card);border:1px solid var(--line);border-top-width:4px;border-radius:8px;padding:12px 14px}
+.lv h3{margin:0 0 6px;font-size:1rem}
+.lv ul{margin:0;padding-left:18px;font-size:.93rem}
+.lv li{margin-bottom:4px}
+.prep{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-top:14px}
+.prep h3{margin:0 0 6px;font-size:1rem}
+.prep ul{margin:0;padding-left:20px;font-size:.93rem;columns:2;column-gap:28px}
+.prep li{margin-bottom:4px;break-inside:avoid}
+.help{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:16px}
+summary{cursor:pointer;padding:10px 16px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent)}
+details[open] summary::after{content:"\2212"}
+.body{padding:0 16px 14px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:6px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right}
+footer{max-width:900px;margin:0 auto;padding:0 20px 28px;font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.split{grid-template-columns:1fr}.row{grid-template-columns:70px 1fr}.row .rowtxt{grid-column:1/-1}
+.levels3{grid-template-columns:1fr}.prep ul{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Karnataka District Flood Risk</h1>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/model.html" class="on">Model &amp; results</a>
+    <a href="#resilience">Community resilience</a>
+  </nav>
+</header>
+<main>
+
+<section id="about" style="margin-top:28px">
+  <div class="kicker">About</div>
+  <h2>A daily flood risk score for every Karnataka district</h2>
+  <p class="sub">An MLP neural network reads the last 30 days of rainfall (10 features) and gives each district a risk score, grouped into Low, Medium or High. It was trained on 2009 to 2018, tuned on 2019 to 2020 and tested on 2021 to September 2023, years it never saw. Educational project, not an official warning system.</p>
+</section>
+
+<section id="evaluation">
+  <div class="kicker">Evaluation metrics</div>
+  <h2>How well it did on unseen years</h2>
+  <div class="chips">
+    <span class="chip">ROC-AUC <b>0.854</b></span>
+    <span class="chip">PR-AUC <b>0.055</b> (chance 0.006)</span>
+    <span class="chip">Test: <b>162</b> flood days in <b>28,084</b> district-days</span>
+  </div>
+  <p class="sub">Pick an alert level. Each square is one recorded flood day in the test years.</p>
+  <div class="seg" role="group" aria-label="Alert level">
+    <button id="b-med" aria-pressed="true">Alert at Medium or above</button>
+    <button id="b-high" aria-pressed="false">Alert at High only</button>
+  </div>
+  <div class="split">
+    <div class="facts" aria-live="polite">
+      <div><span class="n" id="f-caught"></span><br><span class="t" id="f-caught-t"></span></div>
+      <div><span class="n" id="f-alerts"></span><br><span class="t" id="f-alerts-t"></span></div>
+      <div><span class="n" id="f-prec"></span><br><span class="t">of alerts matched a recorded flood (precision)</span></div>
+    </div>
+    <div>
+      <div class="dots" id="dots" role="img" aria-label="162 flood days, coloured by whether the model caught them"></div>
+      <div class="key"><span><i style="background:var(--low)"></i>Caught</span><span><i style="background:var(--high)"></i>Missed</span></div>
+    </div>
+  </div>
+  <div class="callout">Floods are rare (0.6% of days), so accuracy would be misleading: always saying "no flood" would be over 99% accurate. Recall and precision show the real trade-off. Lowering the alert level catches more floods but raises many more false alarms.</div>
+  <details>
+    <summary>Confusion matrices</summary>
+    <div class="body">
+      <p class="small">Alert at <b>Medium or above</b>: recall 0.68, precision 0.02, F1 0.05</p>
+      <table>
+        <tr><th>Actual / Predicted</th><th class="r">No alert</th><th class="r">Alert</th></tr>
+        <tr><td>No recorded flood</td><td class="r">23,568</td><td class="r">4,354 (false alarms)</td></tr>
+        <tr><td>Recorded flood</td><td class="r">52 (missed)</td><td class="r">110 (caught)</td></tr>
+      </table>
+      <p class="small" style="margin-top:14px">Alert at <b>High</b> only: recall 0.08, precision 0.10, F1 0.09</p>
+      <table>
+        <tr><th>Actual / Predicted</th><th class="r">No alert</th><th class="r">Alert</th></tr>
+        <tr><td>No recorded flood</td><td class="r">27,800</td><td class="r">122 (false alarms)</td></tr>
+        <tr><td>Recorded flood</td><td class="r">149 (missed)</td><td class="r">13 (caught)</td></tr>
+      </table>
+    </div>
+  </details>
+</section>
+
+<section id="levels">
+  <div class="kicker">Risk levels in practice</div>
+  <h2>How often each risk level met a recorded flood</h2>
+  <p class="sub">The dashed line is the average over all test days (0.58%).</p>
+  <div class="row"><span class="pill" style="background:var(--low)">Low</span>
+    <div class="track"><div class="fill" style="width:2.2%;background:var(--low)"></div><div class="avg" style="left:5.8%"></div></div>
+    <div class="rowtxt"><b>0.22%</b> (52 of 23,620 days)</div></div>
+  <div class="row"><span class="pill" style="background:var(--medium)">Medium</span>
+    <div class="track"><div class="fill" style="width:22%;background:var(--medium)"></div><div class="avg" style="left:5.8%"></div></div>
+    <div class="rowtxt"><b>2.2%</b> (97 of 4,329 days)</div></div>
+  <div class="row"><span class="pill" style="background:var(--high)">High</span>
+    <div class="track"><div class="fill" style="width:96%;background:var(--high)"></div><div class="avg" style="left:5.8%"></div></div>
+    <div class="rowtxt"><b>9.6%</b> (13 of 135 days)</div></div>
+  <p class="small">A High day was about 17 times more likely than average to have a recorded flood, and a Low day about 0.4 times as likely.</p>
+</section>
+
+<section id="resilience">
+  <div class="kicker">Community resilience</div>
+  <h2>From a risk score to something people can act on</h2>
+  <p class="sub">Resilience is about preparing before a flood, not only predicting one. The dashboard shows these steps for each risk level.</p>
+  <div class="levels3">
+    <div class="lv" style="border-top-color:var(--low)"><h3>Low</h3><ul>
+      <li>Keep drains near your home clear.</li>
+      <li>Check official forecasts in the monsoon.</li></ul></div>
+    <div class="lv" style="border-top-color:var(--medium)"><h3>Medium</h3><ul>
+      <li>Follow IMD and district updates.</li>
+      <li>Charge your phone and pack documents.</li>
+      <li>Avoid river banks and low crossings.</li></ul></div>
+    <div class="lv" style="border-top-color:var(--high)"><h3>High</h3><ul>
+      <li>Move valuables and documents higher.</li>
+      <li>Be ready to move to higher ground.</li>
+      <li>Never walk or drive through flood water.</li>
+      <li>Follow instructions from officials.</li></ul></div>
+  </div>
+  <div class="prep">
+    <h3>Be prepared before the monsoon</h3>
+    <ul>
+      <li>Know your nearest higher ground and shelter.</li>
+      <li>Keep an emergency kit: water, torch, first aid, medicines.</li>
+      <li>Store documents in a waterproof bag.</li>
+      <li>Save emergency numbers on your phone.</li>
+      <li>Agree a meeting point with your family.</li>
+      <li>Check on elderly neighbours and people living alone.</li>
+    </ul>
+  </div>
+  <div class="help">
+    <span class="chip">Emergency <b>112</b></span>
+    <span class="chip">District control room <b>1077</b></span>
+  </div>
+  <p class="small" style="margin-top:12px">This is general guidance. Always follow official instructions from IMD and your district authorities.</p>
+</section>
+</main>
+<footer>Educational project, not an official warning system.</footer>
+
+<script>
+const MODES = {
+  med:  {caught: 110, missed: 52,  fa: 4354},
+  high: {caught: 13,  missed: 149, fa: 122}
+};
+const fmt = n => n.toLocaleString('en-IN');
+const dots = document.getElementById('dots');
+for (let i = 0; i < 162; i++) dots.appendChild(document.createElement('span'));
+
+function show(key) {
+  const m = MODES[key], alerts = m.caught + m.fa;
+  document.getElementById('f-caught').textContent = m.caught + ' of 162';
+  document.getElementById('f-caught-t').textContent = 'flood days caught (' + Math.round(m.caught / 162 * 100) + '% recall)';
+  document.getElementById('f-alerts').textContent = fmt(alerts);
+  document.getElementById('f-alerts-t').textContent = 'district-day alerts raised, of which ' + fmt(m.fa) + ' had no recorded flood';
+  document.getElementById('f-prec').textContent = (m.caught / alerts * 100).toFixed(1) + '%';
+  [...dots.children].forEach((d, i) => d.className = i < m.caught ? 'c' : '');
+  document.getElementById('b-med').setAttribute('aria-pressed', key === 'med');
+  document.getElementById('b-high').setAttribute('aria-pressed', key === 'high');
+}
+document.getElementById('b-med').onclick = () => show('med');
+document.getElementById('b-high').onclick = () => show('high');
+show('med');
+</script>
+</body>
+</html>
